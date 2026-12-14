@@ -405,3 +405,6 @@ dist
 .DS_Store
 Thumbs.db
 # *-guide.txt
+
+# Prisma Trash
+prisma/generated

@@ -863,6 +863,7 @@ export const Rpg_tokenScalarFieldEnum = {
   token_json_url: 'token_json_url',
   token_json_changed_at: 'token_json_changed_at',
   token_json_slug: 'token_json_slug',
+  token_related_system: 'token_related_system',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -970,6 +971,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'rpg_system'
+ */
+export type Enumrpg_systemFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'rpg_system'>
+    
+
+
+/**
+ * Reference to a field of type 'rpg_system[]'
+ */
+export type ListEnumrpg_systemFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'rpg_system[]'>
     
 
 

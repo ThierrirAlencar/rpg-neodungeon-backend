@@ -10,12 +10,14 @@ import { ConfigModule } from '@nestjs/config';
 //import { MinIoModule } from './modules/storage/minio.module.js';
 import { RepositoryModule } from './modules/repository/repository.module.js';
 import { PrismaModule } from './modules/prisma/prisma.module.js';
+import { UserModule } from './modules/user/user.module.js';
 
 @Module({
   imports: [
     PrismaModule, //Database Service
     RepositoryModule, //Database Repositories
-    AuthModule, //Autentication module
+    AuthModule, //Autentication module and internal management of the user
+    UserModule, //User external management module
     RedisModule, //Cache Module for Redis
     CacheModule.registerAsync({ //Cache Module for Memory and Redis
       useFactory: async () => ({

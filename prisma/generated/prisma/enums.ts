@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const rpg_system = {
+  DND: 'DND',
+  OP: 'OP',
+  FEM: 'FEM'
+} as const
+
+export type rpg_system = (typeof rpg_system)[keyof typeof rpg_system]
+
+
 export const status = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',

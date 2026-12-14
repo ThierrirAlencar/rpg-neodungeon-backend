@@ -107,6 +107,7 @@ export const Rpg_tokenScalarFieldEnum = {
   token_json_url: 'token_json_url',
   token_json_changed_at: 'token_json_changed_at',
   token_json_slug: 'token_json_slug',
+  token_related_system: 'token_related_system',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',

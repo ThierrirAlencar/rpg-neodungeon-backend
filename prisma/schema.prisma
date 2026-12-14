@@ -8,6 +8,12 @@ datasource db {
   provider = "postgresql"
 }
 
+enum rpg_system {
+  DND
+  OP
+  FEM
+}
+
 enum status {
   ACTIVE
   INACTIVE
@@ -61,7 +67,7 @@ model rpg_token {
   token_json_url String //url to the json file that contains the token data (stored on minIO);
   token_json_changed_at DateTime @default(now()) //last time the json file was changed (used to check if the json file needs to be updated)
   token_json_slug String @unique //public slug used to access the token json file (used to access the token json file without exposing the token id)
-
+  token_related_system rpg_system @default(DND)
   //default tables (common to every table)
   status    status   @default(ACTIVE)
   createdAt DateTime @default(now())
