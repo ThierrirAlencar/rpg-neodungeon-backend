@@ -11,7 +11,6 @@ export abstract class authRegisterBodyDTO extends BaseSchema{
     @ApiProperty({name:"password", description:"User password adress", type:"string"})
     password:string = ""
 }
-
 export abstract class authLoginDTO extends BaseSchema{
     @ApiProperty({name:"email", description:"User email adress", type:"string"})
     email:string = ""

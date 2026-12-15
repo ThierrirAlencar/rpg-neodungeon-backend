@@ -12,7 +12,7 @@ export class PrismaRpgTokenRepository implements rpgTokenRepository{
     }
 
 
-    async create(data: rpg_tokenCreateInput): Promise<{ id: string; token_json_url: string; token_json_changed_at: Date; token_json_slug: string; status: status; createdAt: Date; updatedAt: Date; deletedAt: Date | null; userId: string; }> {
+    async create(data: rpg_tokenCreateInput): Promise<rpg_token> {
         return await this.client.rpg_token.create({
             data
         })
@@ -26,7 +26,7 @@ export class PrismaRpgTokenRepository implements rpgTokenRepository{
         })
     }
 
-    async findAll(filters: Partial<rpg_token>, page: number, size: number): Promise<{ id: string; token_json_url: string; token_json_changed_at: Date; token_json_slug: string; status: status; createdAt: Date; updatedAt: Date; deletedAt: Date | null; userId: string; }[]> {
+    async findAll(filters: Partial<rpg_token>, page: number, size: number): Promise<rpg_token[]> {
         return await this.client.rpg_token.findMany({
             where:filters,
             skip:(page-1)*size,
@@ -34,7 +34,7 @@ export class PrismaRpgTokenRepository implements rpgTokenRepository{
         })
     }
 
-    async findById(id: string): Promise<{ id: string; token_json_url: string; token_json_changed_at: Date; token_json_slug: string; status: status; createdAt: Date; updatedAt: Date; deletedAt: Date | null; userId: string; } | null> {
+    async findById(id: string): Promise<rpg_token | null> {
         return await this.client.rpg_token.findUnique({
             where:{
                 id
@@ -52,7 +52,7 @@ export class PrismaRpgTokenRepository implements rpgTokenRepository{
         })
     }
 
-    async update(id: string, data: rpg_tokenUncheckedUpdateInput): Promise<{ id: string; token_json_url: string; token_json_changed_at: Date; token_json_slug: string; status: status; createdAt: Date; updatedAt: Date; deletedAt: Date | null; userId: string; }> {
+    async update(id: string, data: rpg_tokenUncheckedUpdateInput): Promise<rpg_token> {
         return await this.client.rpg_token.update({
             where:{
                 id

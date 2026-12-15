@@ -1,3 +1,3 @@
 
 
-export const PASSWORD_SALT = 9
+export const PASSWORD_SALT = 9;

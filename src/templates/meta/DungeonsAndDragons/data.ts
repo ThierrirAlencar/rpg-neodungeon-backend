@@ -30,7 +30,7 @@ export const racasDnD5e: Array<RacaDnD5e> = race_data as Array<RacaDnD5e>
 
 export const tendenciasDnD5e: Array<TendenciaDnD5e> = tendencies_data as Array<TendenciaDnD5e>
 
-const equipamentosBaseDnD5e: EquipmentType[] = [
+export const equipamentosBaseDnD5e: EquipmentType[] = [
     {
         id: 'espada_longa',
         nome: 'Espada Longa',

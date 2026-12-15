@@ -11,6 +11,7 @@ import { ConfigModule } from '@nestjs/config';
 import { RepositoryModule } from './modules/repository/repository.module.js';
 import { PrismaModule } from './modules/prisma/prisma.module.js';
 import { UserModule } from './modules/user/user.module.js';
+import { TemplateModule } from './modules/templates/template.module.js';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { UserModule } from './modules/user/user.module.js';
     RepositoryModule, //Database Repositories
     AuthModule, //Autentication module and internal management of the user
     UserModule, //User external management module
+    TemplateModule, // Static RPG template data
     RedisModule, //Cache Module for Redis
     CacheModule.registerAsync({ //Cache Module for Memory and Redis
       useFactory: async () => ({
