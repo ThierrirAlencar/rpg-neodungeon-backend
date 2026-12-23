@@ -21,6 +21,7 @@ import { JwtStrategy } from '../../application/services/auth/auth.strategy.js';
                 signOptions: { expiresIn: JWT_EXPIRES_IN as ms.StringValue },
             }),
         ],
+    exports:[RedisService, AuthService],
     providers:[AuthService,RedisService,JwtStrategy],
 })
 export class AuthModule {}

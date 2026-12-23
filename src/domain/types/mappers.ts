@@ -1,4 +1,4 @@
-import { status } from "../../../prisma/generated/prisma/enums.js"
+import { rpg_system, status } from "../../../prisma/generated/prisma/enums.js"
 
 export type userRegisterMapper = {
     email:string,
@@ -39,4 +39,16 @@ export type unsafeUserMapper = {
 export type userLoginMapper = {
     email:string,
     password:string
+}
+
+export type safeTokenMapper = {
+    id: string;
+    status: status;
+    createdAt: Date;
+    updatedAt: Date;
+    deletedAt: Date | null;
+    token_json_url: string;
+    token_json_changed_at: Date;
+    token_json_slug: string;
+    token_related_system: rpg_system;
 }

@@ -15,6 +15,9 @@ export const config = new DocumentBuilder()
     .addTag("Auth","authentication routes, supposed to be used by the own user who's logged!", undefined , {kind:"nav",summary:"authentication routes and authenticated user management."})
     .addTag("User","users management routes, supposed to be used to refer to other users than to the one who's logged on the moment.", undefined , {kind:"nav",summary:"non authenticated user management routes."})
     .addTag("Templates","template information GETs", undefined , {kind:"nav",summary:"template information GETs"})
+    .addTag("Tokens","Token management routes, supposed to be used to upload, download and update the tokens from a user", undefined , {kind:"nav",summary:"Token management routes, supposed to be used to upload, download and update the tokens from a user"})
+    .addTag("TokensSocial","Social Token management routes, supposed to be used to manage the social profile of a token, or how this token appears to the others", undefined , {kind:"nav",summary:"Token management routes, supposed to be used to manage the social profile of a token, or how this token appears to the others"})
+    .addTag("TokenImages","Token's image management routes, supposed to be used to manage the to upload or delete the image of the token", undefined , {kind:"nav",summary:"Token management routes, supposed to be used to manage the to upload or delete the image of the token"})
     .addBearerAuth(
       {
         type: "http",

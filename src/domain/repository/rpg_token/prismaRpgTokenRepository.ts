@@ -1,6 +1,6 @@
 import { rpg_token } from "../../../../prisma/generated/prisma/client.js";
 import { status } from "../../../../prisma/generated/prisma/enums.js";
-import { rpg_tokenCreateInput, rpg_tokenUncheckedUpdateInput, rpg_tokenUpdateInput } from "../../../../prisma/generated/prisma/models.js";
+import { rpg_tokenCreateInput, rpg_tokenUncheckedCreateInput, rpg_tokenUncheckedUpdateInput, rpg_tokenUpdateInput } from "../../../../prisma/generated/prisma/models.js";
 import { PrismaService } from "../../../application/services/prisma/prisma-service.service.js";
 import { rpgTokenRepository } from "./rpg_tokenRepository.js";
 
@@ -11,8 +11,16 @@ export class PrismaRpgTokenRepository implements rpgTokenRepository{
     
     }
 
+    async findBySlug(slug: string): Promise<rpg_token | null> {
+        return await this.client.rpg_token.findUnique({
+            where:{
+                token_json_slug:slug
+            }
+        })
+    }
 
-    async create(data: rpg_tokenCreateInput): Promise<rpg_token> {
+
+    async create(data: rpg_tokenUncheckedCreateInput): Promise<rpg_token> {
         return await this.client.rpg_token.create({
             data
         })

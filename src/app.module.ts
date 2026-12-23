@@ -12,6 +12,8 @@ import { RepositoryModule } from './modules/repository/repository.module.js';
 import { PrismaModule } from './modules/prisma/prisma.module.js';
 import { UserModule } from './modules/user/user.module.js';
 import { TemplateModule } from './modules/templates/template.module.js';
+import { MinIoModule } from './modules/storage/minio.module.js';
+import { rpgTokenModule } from './modules/tokens/rpgToken.module.js';
 
 @Module({
   imports: [
@@ -21,6 +23,7 @@ import { TemplateModule } from './modules/templates/template.module.js';
     UserModule, //User external management module
     TemplateModule, // Static RPG template data
     RedisModule, //Cache Module for Redis
+    rpgTokenModule, //RPG token Module
     CacheModule.registerAsync({ //Cache Module for Memory and Redis
       useFactory: async () => ({
         stores: [
@@ -34,7 +37,7 @@ import { TemplateModule } from './modules/templates/template.module.js';
     ConfigModule.forRoot({ //Config Module for Environment Variables
       isGlobal: true
     }),
-    //MinIoModule //Storage Module for MinIO
+    MinIoModule //Storage Module for MinIO
   ],
   controllers: [],
   providers: [],
