@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { RedisService } from "../redis/redis.service.js";
 import { MinIoService } from "../storage/minio.service.js";
 import { AuthService } from "../auth/auth.service.js";
@@ -7,6 +7,8 @@ import { UserService } from "../user/user.service.js";
 import { prismaUserRepository } from "../../../domain/repository/user/prismaUserRepository.js";
 import { EntityNotFoundError, UniqueKeyViolationError } from "../../../domain/Errors/errors.js";
 import { PrismaRpgTokenRepository } from "../../../domain/repository/rpg_token/prismaRpgTokenRepository.js";
+import { rpgTokenRepository } from "../../../domain/repository/rpg_token/rpg_tokenRepository.js";
+import { userRepository } from "../../../domain/repository/user/userRepository.js";
 import { rpg_token, user as User } from "../../../../prisma/generated/prisma/client.js";
 import { safeTokenMapper } from "../../../domain/types/mappers.js";
 import { optmizedDNDTokenFormat } from "../../../domain/types/meta/DungeonsAndDragons/dnd_optmized_types.js";
@@ -17,8 +19,8 @@ import { randomUUID } from "node:crypto";
 export class RpgTokenService {
     constructor(
         private readonly redisService:RedisService,
-        private readonly userRepository:prismaUserRepository,
-        private readonly tokenRepository:PrismaRpgTokenRepository,
+        @Inject(prismaUserRepository) private readonly userRepository:userRepository,
+        @Inject(PrismaRpgTokenRepository) private readonly tokenRepository:rpgTokenRepository,
         private readonly minIoService: MinIoService
     ){}
 

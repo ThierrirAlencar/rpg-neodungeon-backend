@@ -1,5 +1,6 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { prismaUserRepository } from "../../../domain/repository/user/prismaUserRepository.js";
+import { userRepository } from "../../../domain/repository/user/userRepository.js";
 import { RedisService } from "../redis/redis.service.js";
 import { EntityNotFoundError } from "../../../domain/Errors/errors.js";
 import { safeUserProfileMapper } from "../../../domain/types/mappers.js";
@@ -11,7 +12,7 @@ import { status } from "../../../../prisma/generated/prisma/enums.js";
 @Injectable()
 export class UserService{
     constructor(
-        private userRepository:prismaUserRepository,
+        @Inject(prismaUserRepository) private userRepository:userRepository,
         private readonly redisService: RedisService,
     ){}
 

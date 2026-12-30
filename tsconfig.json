@@ -5,11 +5,7 @@
   "compilerOptions": {
     "lib": [
       "es2024",
-      "ESNext.Array",
-      "ESNext.Collection",
-      "ESNext.Error",
-      "ESNext.Iterator",
-      "ESNext.Promise"
+      "esnext"
     ],
     "module": "nodenext",
     "target": "es2024",
