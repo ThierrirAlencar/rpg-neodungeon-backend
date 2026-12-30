@@ -29,6 +29,7 @@ export type Rpg_tokenMinAggregateOutputType = {
   token_json_url: string | null
   token_json_changed_at: Date | null
   token_json_slug: string | null
+  token_related_system: $Enums.rpg_system | null
   status: $Enums.status | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -41,6 +42,7 @@ export type Rpg_tokenMaxAggregateOutputType = {
   token_json_url: string | null
   token_json_changed_at: Date | null
   token_json_slug: string | null
+  token_related_system: $Enums.rpg_system | null
   status: $Enums.status | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +55,7 @@ export type Rpg_tokenCountAggregateOutputType = {
   token_json_url: number
   token_json_changed_at: number
   token_json_slug: number
+  token_related_system: number
   status: number
   createdAt: number
   updatedAt: number
@@ -67,6 +70,7 @@ export type Rpg_tokenMinAggregateInputType = {
   token_json_url?: true
   token_json_changed_at?: true
   token_json_slug?: true
+  token_related_system?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -79,6 +83,7 @@ export type Rpg_tokenMaxAggregateInputType = {
   token_json_url?: true
   token_json_changed_at?: true
   token_json_slug?: true
+  token_related_system?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -91,6 +96,7 @@ export type Rpg_tokenCountAggregateInputType = {
   token_json_url?: true
   token_json_changed_at?: true
   token_json_slug?: true
+  token_related_system?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -176,6 +182,7 @@ export type Rpg_tokenGroupByOutputType = {
   token_json_url: string
   token_json_changed_at: Date
   token_json_slug: string
+  token_related_system: $Enums.rpg_system
   status: $Enums.status
   createdAt: Date
   updatedAt: Date
@@ -209,6 +216,7 @@ export type rpg_tokenWhereInput = {
   token_json_url?: Prisma.StringFilter<"rpg_token"> | string
   token_json_changed_at?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
   token_json_slug?: Prisma.StringFilter<"rpg_token"> | string
+  token_related_system?: Prisma.Enumrpg_systemFilter<"rpg_token"> | $Enums.rpg_system
   status?: Prisma.EnumstatusFilter<"rpg_token"> | $Enums.status
   createdAt?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
@@ -223,6 +231,7 @@ export type rpg_tokenOrderByWithRelationInput = {
   token_json_url?: Prisma.SortOrder
   token_json_changed_at?: Prisma.SortOrder
   token_json_slug?: Prisma.SortOrder
+  token_related_system?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -240,6 +249,7 @@ export type rpg_tokenWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.rpg_tokenWhereInput | Prisma.rpg_tokenWhereInput[]
   token_json_url?: Prisma.StringFilter<"rpg_token"> | string
   token_json_changed_at?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
+  token_related_system?: Prisma.Enumrpg_systemFilter<"rpg_token"> | $Enums.rpg_system
   status?: Prisma.EnumstatusFilter<"rpg_token"> | $Enums.status
   createdAt?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
@@ -254,6 +264,7 @@ export type rpg_tokenOrderByWithAggregationInput = {
   token_json_url?: Prisma.SortOrder
   token_json_changed_at?: Prisma.SortOrder
   token_json_slug?: Prisma.SortOrder
+  token_related_system?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -272,6 +283,7 @@ export type rpg_tokenScalarWhereWithAggregatesInput = {
   token_json_url?: Prisma.StringWithAggregatesFilter<"rpg_token"> | string
   token_json_changed_at?: Prisma.DateTimeWithAggregatesFilter<"rpg_token"> | Date | string
   token_json_slug?: Prisma.StringWithAggregatesFilter<"rpg_token"> | string
+  token_related_system?: Prisma.Enumrpg_systemWithAggregatesFilter<"rpg_token"> | $Enums.rpg_system
   status?: Prisma.EnumstatusWithAggregatesFilter<"rpg_token"> | $Enums.status
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"rpg_token"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"rpg_token"> | Date | string
@@ -284,6 +296,7 @@ export type rpg_tokenCreateInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -297,6 +310,7 @@ export type rpg_tokenUncheckedCreateInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -310,6 +324,7 @@ export type rpg_tokenUpdateInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -323,6 +338,7 @@ export type rpg_tokenUncheckedUpdateInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -336,6 +352,7 @@ export type rpg_tokenCreateManyInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -348,6 +365,7 @@ export type rpg_tokenUpdateManyMutationInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +377,7 @@ export type rpg_tokenUncheckedUpdateManyInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -381,6 +400,7 @@ export type rpg_tokenCountOrderByAggregateInput = {
   token_json_url?: Prisma.SortOrder
   token_json_changed_at?: Prisma.SortOrder
   token_json_slug?: Prisma.SortOrder
+  token_related_system?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -393,6 +413,7 @@ export type rpg_tokenMaxOrderByAggregateInput = {
   token_json_url?: Prisma.SortOrder
   token_json_changed_at?: Prisma.SortOrder
   token_json_slug?: Prisma.SortOrder
+  token_related_system?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -405,6 +426,7 @@ export type rpg_tokenMinOrderByAggregateInput = {
   token_json_url?: Prisma.SortOrder
   token_json_changed_at?: Prisma.SortOrder
   token_json_slug?: Prisma.SortOrder
+  token_related_system?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -459,6 +481,10 @@ export type rpg_tokenUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.rpg_tokenScalarWhereInput | Prisma.rpg_tokenScalarWhereInput[]
 }
 
+export type Enumrpg_systemFieldUpdateOperationsInput = {
+  set?: $Enums.rpg_system
+}
+
 export type rpg_tokenCreateNestedOneWithoutSocialInput = {
   create?: Prisma.XOR<Prisma.rpg_tokenCreateWithoutSocialInput, Prisma.rpg_tokenUncheckedCreateWithoutSocialInput>
   connectOrCreate?: Prisma.rpg_tokenCreateOrConnectWithoutSocialInput
@@ -480,6 +506,7 @@ export type rpg_tokenCreateWithoutUserInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -492,6 +519,7 @@ export type rpg_tokenUncheckedCreateWithoutUserInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -533,6 +561,7 @@ export type rpg_tokenScalarWhereInput = {
   token_json_url?: Prisma.StringFilter<"rpg_token"> | string
   token_json_changed_at?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
   token_json_slug?: Prisma.StringFilter<"rpg_token"> | string
+  token_related_system?: Prisma.Enumrpg_systemFilter<"rpg_token"> | $Enums.rpg_system
   status?: Prisma.EnumstatusFilter<"rpg_token"> | $Enums.status
   createdAt?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"rpg_token"> | Date | string
@@ -545,6 +574,7 @@ export type rpg_tokenCreateWithoutSocialInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -557,6 +587,7 @@ export type rpg_tokenUncheckedCreateWithoutSocialInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -585,6 +616,7 @@ export type rpg_tokenUpdateWithoutSocialInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -597,6 +629,7 @@ export type rpg_tokenUncheckedUpdateWithoutSocialInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -609,6 +642,7 @@ export type rpg_tokenCreateManyUserInput = {
   token_json_url: string
   token_json_changed_at?: Date | string
   token_json_slug: string
+  token_related_system?: $Enums.rpg_system
   status?: $Enums.status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -620,6 +654,7 @@ export type rpg_tokenUpdateWithoutUserInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -632,6 +667,7 @@ export type rpg_tokenUncheckedUpdateWithoutUserInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -644,6 +680,7 @@ export type rpg_tokenUncheckedUpdateManyWithoutUserInput = {
   token_json_url?: Prisma.StringFieldUpdateOperationsInput | string
   token_json_changed_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   token_json_slug?: Prisma.StringFieldUpdateOperationsInput | string
+  token_related_system?: Prisma.Enumrpg_systemFieldUpdateOperationsInput | $Enums.rpg_system
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -657,6 +694,7 @@ export type rpg_tokenSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   token_json_url?: boolean
   token_json_changed_at?: boolean
   token_json_slug?: boolean
+  token_related_system?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -671,6 +709,7 @@ export type rpg_tokenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   token_json_url?: boolean
   token_json_changed_at?: boolean
   token_json_slug?: boolean
+  token_related_system?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -684,6 +723,7 @@ export type rpg_tokenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   token_json_url?: boolean
   token_json_changed_at?: boolean
   token_json_slug?: boolean
+  token_related_system?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -697,6 +737,7 @@ export type rpg_tokenSelectScalar = {
   token_json_url?: boolean
   token_json_changed_at?: boolean
   token_json_slug?: boolean
+  token_related_system?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -704,7 +745,7 @@ export type rpg_tokenSelectScalar = {
   userId?: boolean
 }
 
-export type rpg_tokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "token_json_url" | "token_json_changed_at" | "token_json_slug" | "status" | "createdAt" | "updatedAt" | "deletedAt" | "userId", ExtArgs["result"]["rpg_token"]>
+export type rpg_tokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "token_json_url" | "token_json_changed_at" | "token_json_slug" | "token_related_system" | "status" | "createdAt" | "updatedAt" | "deletedAt" | "userId", ExtArgs["result"]["rpg_token"]>
 export type rpg_tokenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   social?: boolean | Prisma.rpg_token$socialArgs<ExtArgs>
@@ -727,6 +768,7 @@ export type $rpg_tokenPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     token_json_url: string
     token_json_changed_at: Date
     token_json_slug: string
+    token_related_system: $Enums.rpg_system
     status: $Enums.status
     createdAt: Date
     updatedAt: Date
@@ -1161,6 +1203,7 @@ export interface rpg_tokenFieldRefs {
   readonly token_json_url: Prisma.FieldRef<"rpg_token", 'String'>
   readonly token_json_changed_at: Prisma.FieldRef<"rpg_token", 'DateTime'>
   readonly token_json_slug: Prisma.FieldRef<"rpg_token", 'String'>
+  readonly token_related_system: Prisma.FieldRef<"rpg_token", 'rpg_system'>
   readonly status: Prisma.FieldRef<"rpg_token", 'status'>
   readonly createdAt: Prisma.FieldRef<"rpg_token", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"rpg_token", 'DateTime'>

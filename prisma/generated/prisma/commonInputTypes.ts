@@ -152,6 +152,23 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type Enumrpg_systemFilter<$PrismaModel = never> = {
+  equals?: $Enums.rpg_system | Prisma.Enumrpg_systemFieldRefInput<$PrismaModel>
+  in?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumrpg_systemFilter<$PrismaModel> | $Enums.rpg_system
+}
+
+export type Enumrpg_systemWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.rpg_system | Prisma.Enumrpg_systemFieldRefInput<$PrismaModel>
+  in?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumrpg_systemWithAggregatesFilter<$PrismaModel> | $Enums.rpg_system
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumrpg_systemFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumrpg_systemFilter<$PrismaModel>
+}
+
 export type BoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
@@ -314,6 +331,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumrpg_systemFilter<$PrismaModel = never> = {
+  equals?: $Enums.rpg_system | Prisma.Enumrpg_systemFieldRefInput<$PrismaModel>
+  in?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumrpg_systemFilter<$PrismaModel> | $Enums.rpg_system
+}
+
+export type NestedEnumrpg_systemWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.rpg_system | Prisma.Enumrpg_systemFieldRefInput<$PrismaModel>
+  in?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.rpg_system[] | Prisma.ListEnumrpg_systemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumrpg_systemWithAggregatesFilter<$PrismaModel> | $Enums.rpg_system
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumrpg_systemFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumrpg_systemFilter<$PrismaModel>
 }
 
 export type NestedBoolFilter<$PrismaModel = never> = {

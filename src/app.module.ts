@@ -5,14 +5,26 @@ import { Keyv } from 'keyv';
 import { KeyvCacheableMemory } from 'cacheable';
 import KeyvRedis from '@keyv/redis';
 import { AuthModule } from './modules/auth/auth.module.js';
-import { PrismaService } from './application/services/prisma/prisma-service.service.js';
 import { RedisModule } from './modules/redis/redis.module.js';
+import { ConfigModule } from '@nestjs/config';
+//import { MinIoModule } from './modules/storage/minio.module.js';
+import { RepositoryModule } from './modules/repository/repository.module.js';
+import { PrismaModule } from './modules/prisma/prisma.module.js';
+import { UserModule } from './modules/user/user.module.js';
+import { TemplateModule } from './modules/templates/template.module.js';
+import { MinIoModule } from './modules/storage/minio.module.js';
+import { rpgTokenModule } from './modules/tokens/rpgToken.module.js';
 
 @Module({
   imports: [
-    AuthModule, 
-    RedisModule,
-    CacheModule.registerAsync({
+    PrismaModule, //Database Service
+    RepositoryModule, //Database Repositories
+    AuthModule, //Autentication module and internal management of the user
+    UserModule, //User external management module
+    TemplateModule, // Static RPG template data
+    RedisModule, //Cache Module for Redis
+    rpgTokenModule, //RPG token Module
+    CacheModule.registerAsync({ //Cache Module for Memory and Redis
       useFactory: async () => ({
         stores: [
           new Keyv({
@@ -22,8 +34,12 @@ import { RedisModule } from './modules/redis/redis.module.js';
         ],
       }),
     }),
+    ConfigModule.forRoot({ //Config Module for Environment Variables
+      isGlobal: true
+    }),
+    MinIoModule //Storage Module for MinIO
   ],
   controllers: [],
-  providers: [PrismaService],
+  providers: [],
 })
 export class AppModule {}
