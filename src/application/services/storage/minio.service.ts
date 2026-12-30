@@ -81,7 +81,22 @@ export class MinIoService implements OnModuleInit {
         return `${MINIO_URL.replace(/\/$/, "")}/${this.bucketName}/${objectName}`;
     }
 
-    async download(){
+    async downloadJsonFromUrl(objectUrl: string): Promise<unknown> {
+        const objectPath = new URL(objectUrl).pathname;
+        const bucketPrefix = `/${this.bucketName}/`;
 
+        if (!objectPath.startsWith(bucketPrefix)) {
+            throw new Error("The MinIO object URL does not belong to the configured bucket");
+        }
+
+        const objectName = decodeURIComponent(objectPath.slice(bucketPrefix.length));
+        const objectStream = await this.minioClient.getObject(this.bucketName, objectName);
+        const chunks: Buffer[] = [];
+
+        for await (const chunk of objectStream) {
+            chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        }
+
+        return JSON.parse(Buffer.concat(chunks).toString("utf-8"));
     }
 }

@@ -59,45 +59,27 @@ export class RpgTokenService {
         });
     }
 
-    async getTokenById(id:string):Promise<safeTokenMapper>{
+    async getTokenById(id:string):Promise<{ token: safeTokenMapper; json: optmizedDNDTokenFormat }>{
         const token = await this.tokenRepository.findById(id);
 
         if(!token){
             throw new EntityNotFoundError("rpg_token",id);
         }
 
-        const {
-            createdAt,
-            deletedAt,
-            status,
-            token_json_changed_at,
-            token_json_slug,
-            token_json_url,
-            token_related_system,
-            updatedAt,
-            id:ID
-        } = token
-
-        return {
-            createdAt,
-            deletedAt,
-            id:ID,
-            status,
-            token_json_changed_at,
-            token_json_slug,
-            token_json_url,
-            token_related_system,
-            updatedAt
-        }
+        return this.getTokenWithJson(token);
     }
 
-    async getTokenBySlug(slug:string):Promise<safeTokenMapper>{
+    async getTokenBySlug(slug:string):Promise<{ token: safeTokenMapper; json: optmizedDNDTokenFormat }>{
         const token = await this.tokenRepository.findBySlug(slug);
 
         if(!token){
             throw new EntityNotFoundError("rpg_token",slug);
         }
 
+        return this.getTokenWithJson(token);
+    }
+
+    private async getTokenWithJson(token: rpg_token): Promise<{ token: safeTokenMapper; json: optmizedDNDTokenFormat }> {
         const {
             createdAt,
             deletedAt,
@@ -111,15 +93,18 @@ export class RpgTokenService {
         } = token
 
         return {
-            createdAt,
-            deletedAt,
-            id:ID,
-            status,
-            token_json_changed_at,
-            token_json_slug,
-            token_json_url,
-            token_related_system,
-            updatedAt
+            token: {
+                createdAt,
+                deletedAt,
+                id:ID,
+                status,
+                token_json_changed_at,
+                token_json_slug,
+                token_json_url,
+                token_related_system,
+                updatedAt
+            },
+            json: await this.minIoService.downloadJsonFromUrl(token_json_url) as optmizedDNDTokenFormat
         }
     }
 

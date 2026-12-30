@@ -2,11 +2,10 @@ import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query,
 import { ApiBearerAuth, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { Response } from "express";
 import { rpg_token } from "../../../prisma/generated/prisma/client.js";
-import { rpg_tokenUncheckedCreateInput, rpg_tokenUncheckedUpdateInput } from "../../../prisma/generated/prisma/models.js";
+import { rpg_tokenUncheckedUpdateInput } from "../../../prisma/generated/prisma/models.js";
 import { rpg_system, status } from "../../../prisma/generated/prisma/enums.js";
 import { EntityNotFoundError, UniqueKeyViolationError } from "../../domain/Errors/errors.js";
 import { RpgTokenService } from "../../application/services/rpg_tokens/rpgToken.service.js";
-import { optmizedDNDTokenFormat } from "../../domain/types/meta/DungeonsAndDragons/dnd_optmized_types.js";
 import { JwtAuthGuard } from "../../application/services/auth/jwt.guard.js";
 import { rpgTokenCreateTokenSchema } from "../../domain/schemas/rpgTokenSchemas.js";
 
