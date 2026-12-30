@@ -9,6 +9,8 @@ import { EntityNotFoundError, UniqueKeyViolationError } from "../../../domain/Er
 import { PrismaRpgTokenRepository } from "../../../domain/repository/rpg_token/prismaRpgTokenRepository.js";
 import { rpg_token, user as User } from "../../../../prisma/generated/prisma/client.js";
 import { safeTokenMapper } from "../../../domain/types/mappers.js";
+import { optmizedDNDTokenFormat } from "../../../domain/types/meta/DungeonsAndDragons/dnd_optmized_types.js";
+import { randomUUID } from "node:crypto";
 
 
 @Injectable()
@@ -16,7 +18,8 @@ export class RpgTokenService {
     constructor(
         private readonly redisService:RedisService,
         private readonly userRepository:prismaUserRepository,
-        private readonly tokenRepository:PrismaRpgTokenRepository
+        private readonly tokenRepository:PrismaRpgTokenRepository,
+        private readonly minIoService: MinIoService
     ){}
 
     async createToken(data:rpg_tokenUncheckedCreateInput){
@@ -35,6 +38,25 @@ export class RpgTokenService {
         const token = await this.tokenRepository.create(data);
 
         return token;
+    }
+
+    async createTokenFromJson(data: optmizedDNDTokenFormat, userId:string) {
+        const tokenSlug = randomUUID();
+
+        const doesTheUserExists = await this.userRepository.findById(userId) as User;
+
+        if(!doesTheUserExists){
+            throw new EntityNotFoundError("User", userId)
+        }
+
+        const tokenJsonUrl = await this.minIoService.uploadJson(`users/${userId}/tokens/${tokenSlug}.json`, data);
+
+        return this.createToken({
+            userId: userId,
+            token_json_slug: tokenSlug,
+            token_json_url: tokenJsonUrl,
+            token_related_system: data.identification.system
+        });
     }
 
     async getTokenById(id:string):Promise<safeTokenMapper>{

@@ -5,6 +5,7 @@ import { RedisModule } from "../redis/redis.module.js";
 import { RepositoryModule } from "../repository/repository.module.js";
 import { AuthModule } from "../auth/auth.module.js";
 import { RpgTokenController } from "../../infra/rpg_token/rpg_token.controller.js";
+import { MinIoService } from "../../application/services/storage/minio.service.js";
 
 
 @Module({
@@ -15,6 +16,6 @@ import { RpgTokenController } from "../../infra/rpg_token/rpg_token.controller.j
         RedisModule, 
         RepositoryModule,
     ],
-    providers:[RpgTokenService]
+    providers:[RpgTokenService, MinIoService]
 })
 export class rpgTokenModule{}

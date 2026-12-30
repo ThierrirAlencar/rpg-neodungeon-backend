@@ -1,13 +1,16 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, Res } from "@nestjs/common";
-import { ApiResponse, ApiTags } from "@nestjs/swagger";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, Req, Res, UseGuards } from "@nestjs/common";
+import { ApiBearerAuth, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { Response } from "express";
 import { rpg_token } from "../../../prisma/generated/prisma/client.js";
 import { rpg_tokenUncheckedCreateInput, rpg_tokenUncheckedUpdateInput } from "../../../prisma/generated/prisma/models.js";
 import { rpg_system, status } from "../../../prisma/generated/prisma/enums.js";
 import { EntityNotFoundError, UniqueKeyViolationError } from "../../domain/Errors/errors.js";
 import { RpgTokenService } from "../../application/services/rpg_tokens/rpgToken.service.js";
+import { optmizedDNDTokenFormat } from "../../domain/types/meta/DungeonsAndDragons/dnd_optmized_types.js";
+import { JwtAuthGuard } from "../../application/services/auth/jwt.guard.js";
+import { rpgTokenCreateTokenSchema } from "../../domain/schemas/rpgTokenSchemas.js";
 
-@ApiTags("RPG Token")
+@ApiTags("Tokens")
 @Controller("rpg-token")
 export class RpgTokenController {
 	constructor(
@@ -17,10 +20,15 @@ export class RpgTokenController {
 	@ApiResponse({ status: 201, description: "Successfully created the RPG token" })
 	@ApiResponse({ status: 404, description: "User not found" })
 	@ApiResponse({ status: 409, description: "Token slug already exists" })
+	@UseGuards(JwtAuthGuard)
+	@ApiBearerAuth('Authentication')
 	@Post()
-	async create(@Body() body: rpg_tokenUncheckedCreateInput, @Res() res: Response) {
+	async create(@Req() req:any, @Body() body: rpgTokenCreateTokenSchema, @Res() res: Response) {
+		
+		const id = req.user.userId;
+
 		try {
-			const response = await this.rpgTokenService.createToken(body);
+			const response = await this.rpgTokenService.createTokenFromJson(body.data, id);
 
 			res.status(201).send({
 				status: 201,

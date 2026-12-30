@@ -1,7 +1,7 @@
 import { Injectable, OnModuleInit } from "@nestjs/common";
 import * as Minio from "minio";
 import { ConfigService } from "@nestjs/config";
-import { MINIO_ACCESS_KEY, MINIO_HOST, MINIO_SECRET_KEY, MINIO_BUCKET_NAME } from "../../../lib/env/index.js";
+import { MINIO_ACCESS_KEY, MINIO_HOST, MINIO_SECRET_KEY, MINIO_BUCKET_NAME, MINIO_URL } from "../../../lib/env/index.js";
 import {Express} from "express";
 import { Multer } from "multer" ;
 import { MulterUploadError } from "../../../domain/Errors/multerErrors.js";
@@ -60,6 +60,25 @@ export class MinIoService implements OnModuleInit {
 
         //Gives back something cool
         return promissedObjectInfo.etag
+    }
+
+    async uploadJson(objectName: string, data: unknown): Promise<string> {
+        const buffer = Buffer.from(JSON.stringify(data), "utf-8");
+        const objectInfo = await this.minioClient.putObject(
+            this.bucketName,
+            objectName,
+            buffer,
+            buffer.length,
+            {
+                "Content-Type": "application/json"
+            }
+        );
+
+        if (!objectInfo) {
+            throw new MulterUploadError(objectName, String(buffer.length), "application/json");
+        }
+
+        return `${MINIO_URL.replace(/\/$/, "")}/${this.bucketName}/${objectName}`;
     }
 
     async download(){
